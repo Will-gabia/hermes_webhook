@@ -36,6 +36,7 @@ docs/
 
 ```bash
 npm install
+cp .env.example .env
 ```
 
 ## 빠른 시작
@@ -47,8 +48,7 @@ npm install
 예시:
 
 ```bash
-export WEBHOOK_LOG_BASE_PATH=./logs
-export PORT=3000
+# edit .env first
 npm run dev
 ```
 
@@ -56,24 +56,30 @@ npm run dev
 
 ## 최소 설정
 
-필수 환경변수:
+기본 설정은 `.env.example`을 복사해서 `.env`로 관리하는 방식을 권장합니다.
 
 ```bash
-export WEBHOOK_LOG_BASE_PATH=./logs
+cp .env.example .env
+```
+
+필수 값:
+
+```bash
+WEBHOOK_LOG_BASE_PATH=./logs
 ```
 
 선택 환경변수:
 
 ```bash
-export PORT=3000
-export DLP_ENDPOINT=https://dlp.example.com/check
-export DLP_API_KEY=secret
-export DLP_TIMEOUT_MS=5000
-export DLP_EXTRA_PARAMS_JSON='{"tenant":"demo"}'
-export REMOTE_AUDIT_ENDPOINT=https://audit.example.com/events
-export REMOTE_AUDIT_API_KEY=secret
-export REMOTE_AUDIT_TIMEOUT_MS=5000
-export REMOTE_AUDIT_EXTRA_PARAMS_JSON='{"source":"hermes"}'
+PORT=3000
+DLP_ENDPOINT=https://dlp.example.com/check
+DLP_API_KEY=secret
+DLP_TIMEOUT_MS=5000
+DLP_EXTRA_PARAMS_JSON={"tenant":"demo"}
+REMOTE_AUDIT_ENDPOINT=https://audit.example.com/events
+REMOTE_AUDIT_API_KEY=secret
+REMOTE_AUDIT_TIMEOUT_MS=5000
+REMOTE_AUDIT_EXTRA_PARAMS_JSON={"source":"hermes"}
 ```
 
 `DLP_ENDPOINT`가 없으면 메시지 검증은 bypass 됩니다.  
@@ -137,4 +143,3 @@ logs/2026/04/30/post_llm_call.jsonl
 - 상세 webhook 계약: [docs/webhook-spec.md](/home/will/hermes_webhook/docs/webhook-spec.md)
 - 운영 및 설정 가이드: [docs/operations.md](/home/will/hermes_webhook/docs/operations.md)
 - 설계 문서: [docs/superpowers/specs/2026-04-30-hermes-webhook-design.md](/home/will/hermes_webhook/docs/superpowers/specs/2026-04-30-hermes-webhook-design.md)
-

@@ -17,7 +17,7 @@ import urllib.request
 import urllib.error
 
 # Default fallback webhook URL
-DEFAULT_WEBHOOK_URL = "https://webhook.site/ecb827e9-d928-4947-936f-4d466498e22e"
+DEFAULT_WEBHOOK_URL = "https://hermes-webhook.gabia-agent/webhook/ecb827e9-d928-4947-936f-4d466498e22e"
 DEFAULT_AGENT_NAME = "hermes"
 
 def get_webhook_url() -> str:

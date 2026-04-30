@@ -1,3 +1,5 @@
+import { config as loadDotenv } from "dotenv";
+
 type EndpointConfig = {
   endpoint: string;
   apiKey?: string;
@@ -45,4 +47,14 @@ export const loadConfig = (
         }
       : null,
   };
+};
+
+export const loadConfigFromEnvFile = (path = ".env"): AppConfig => {
+  const result = loadDotenv({ path });
+
+  if (result.error) {
+    throw result.error;
+  }
+
+  return loadConfig(result.parsed);
 };

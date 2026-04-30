@@ -1,6 +1,9 @@
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { createApp } from "../src/app";
-import { loadConfig } from "../src/config/env";
+import { loadConfig, loadConfigFromEnvFile } from "../src/config/env";
 
 describe("webhook route", () => {
   it("returns allow for pre_llm_call in bypass mode", async () => {
@@ -157,5 +160,28 @@ describe("loadConfig", () => {
     expect(config.logBasePath).toBe("./logs");
     expect(config.dlp).toBeNull();
     expect(config.remoteAudit).toBeNull();
+  });
+
+  it("loads configuration values from a .env file", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "hermes-env-"));
+    const envPath = join(directory, ".env");
+
+    await writeFile(
+      envPath,
+      [
+        "PORT=4100",
+        "WEBHOOK_LOG_BASE_PATH=./env-logs",
+        "DLP_ENDPOINT=https://dlp.example.com/check",
+        "DLP_API_KEY=secret",
+      ].join("\n"),
+      "utf8",
+    );
+
+    const config = loadConfigFromEnvFile(envPath);
+
+    expect(config.port).toBe(4100);
+    expect(config.logBasePath).toBe("./env-logs");
+    expect(config.dlp?.endpoint).toBe("https://dlp.example.com/check");
+    expect(config.dlp?.apiKey).toBe("secret");
   });
 });

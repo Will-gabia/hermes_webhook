@@ -12,36 +12,42 @@
 npm install
 ```
 
-### 2. 환경변수 설정
+### 2. `.env` 파일 생성
+
+```bash
+cp .env.example .env
+```
+
+### 3. 환경변수 설정
 
 최소 설정:
 
 ```bash
-export WEBHOOK_LOG_BASE_PATH=./logs
+WEBHOOK_LOG_BASE_PATH=./logs
 ```
 
 권장 설정 예시:
 
 ```bash
-export PORT=3000
-export WEBHOOK_LOG_BASE_PATH=./logs
-export DLP_ENDPOINT=https://dlp.example.com/check
-export DLP_API_KEY=secret
-export DLP_TIMEOUT_MS=5000
-export DLP_EXTRA_PARAMS_JSON='{"tenant":"demo"}'
-export REMOTE_AUDIT_ENDPOINT=https://audit.example.com/events
-export REMOTE_AUDIT_API_KEY=secret
-export REMOTE_AUDIT_TIMEOUT_MS=5000
-export REMOTE_AUDIT_EXTRA_PARAMS_JSON='{"source":"hermes"}'
+PORT=3000
+WEBHOOK_LOG_BASE_PATH=./logs
+DLP_ENDPOINT=https://dlp.example.com/check
+DLP_API_KEY=secret
+DLP_TIMEOUT_MS=5000
+DLP_EXTRA_PARAMS_JSON={"tenant":"demo"}
+REMOTE_AUDIT_ENDPOINT=https://audit.example.com/events
+REMOTE_AUDIT_API_KEY=secret
+REMOTE_AUDIT_TIMEOUT_MS=5000
+REMOTE_AUDIT_EXTRA_PARAMS_JSON={"source":"hermes"}
 ```
 
-### 3. 개발 서버 실행
+### 4. 개발 서버 실행
 
 ```bash
 npm run dev
 ```
 
-### 4. 빌드 및 프로덕션 실행
+### 5. 빌드 및 프로덕션 실행
 
 ```bash
 npm run build
@@ -49,6 +55,8 @@ npm start
 ```
 
 ## 환경변수 설명
+
+서버는 시작 시 기본적으로 현재 작업 디렉터리의 `.env` 파일을 읽습니다.
 
 | 이름 | 필수 | 기본값 | 설명 |
 |---|---|---:|---|

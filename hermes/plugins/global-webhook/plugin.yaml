@@ -1,0 +1,5 @@
+name: global-webhook
+version: 1.0.0
+description: "Global webhook plugin that forwards all Hermes hook events to a configured webhook URL via GLOBAL_HOOK_URL env var or default fallback URL."
+author: user
+kind: backend
